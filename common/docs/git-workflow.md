@@ -5,7 +5,7 @@
 The workspace now contains a real local Git repository:
 
 * `main` has the initial import plus documentation, evidence and runtime-hardening commits made
-  with the machine's configured identity, **Tasneem Hazem**. These are
+  with the machine's configured identity, **Tasneem Hazem <tasneemhazem27@gmail.com>**. These are
   *import/documentation/hardening* commits, not a claim that Tasneem wrote all three services.
 * Three branches exist and are kept in sync with `main`: `feature/s1-drive`, `feature/s2-donor`,
   `feature/s3-booking`.
@@ -14,7 +14,7 @@ The workspace now contains a real local Git repository:
 * The `v1.0` tag and `bdo-organizer-v1.0.zip` were created from the verified public-deployment
   commit. They must be recreated if the final demonstrated commit changes.
 * There are still **no pull requests, reviews or real per-student commits**. `.github/CODEOWNERS`
-  names all three students: `@habibaeldahshoury`, `@TasneemHazem10` and `@Korkor04`.
+  contains placeholder handles for Habiba and Hala.
 
 ## Required next steps (must be done by the students)
 
