@@ -1,0 +1,19 @@
+name = "bdo-booking"
+main = "dist/worker.js"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["global_fetch_strictly_public"]
+
+[vars]
+DATA_DRIVER = "neon"
+NODE_ENV = "production"
+
+[[services]]
+binding = "DRIVE"
+service = "bdo-drive"
+
+[[services]]
+binding = "DONOR"
+service = "bdo-donor"
+
+[triggers]
+crons = ["0 6 * * *"]
