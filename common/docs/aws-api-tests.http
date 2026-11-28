@@ -1,0 +1,37 @@
+@baseUrl = http://YOUR_API_ID.execute-api.localhost.floci.io:4566
+
+###
+GET {{baseUrl}}/api/health/drive
+Accept: application/json
+
+###
+GET {{baseUrl}}/api/health/donor
+Accept: application/json
+
+###
+GET {{baseUrl}}/api/health/booking
+Accept: application/json
+
+###
+GET {{baseUrl}}/api/drives
+Accept: application/json
+
+###
+POST {{baseUrl}}/api/drives
+Content-Type: application/json
+Authorization: Bearer REPLACE_WITH_ORGANIZER_TOKEN
+
+{}
+###
+GET {{baseUrl}}/api/does-not-exist
+Accept: application/json
+
+###
+OPTIONS {{baseUrl}}/api/drives
+Origin: http://localhost:8090
+Access-Control-Request-Method: GET
+
+###
+OPTIONS {{baseUrl}}/api/drives
+Origin: https://evil.example
+Access-Control-Request-Method: GET
