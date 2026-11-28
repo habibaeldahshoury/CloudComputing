@@ -1,0 +1,48 @@
+{
+  "name": "bdo-organizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blood Donation Drive Organizer - three integrated services, Floci/AWS + Cloudflare/Neon deployments",
+  "workspaces": [
+    "common/shared",
+    "habiba-drive/service",
+    "tasneem-donor/service",
+    "hala-booking/service",
+    "common/frontend"
+  ],
+  "scripts": {
+    "dev": "node common/infra/scripts/dev-all.js",
+    "test": "node --test --test-concurrency=1 \"habiba-drive/tests/*.test.js\" \"tasneem-donor/tests/*.test.js\" \"hala-booking/tests/*.test.js\" \"common/tests/*.test.js\"",
+    "test:drive": "node --test --test-concurrency=1 \"habiba-drive/tests/*.test.js\"",
+    "test:donor": "node --test --test-concurrency=1 \"tasneem-donor/tests/*.test.js\"",
+    "test:booking": "node --test --test-concurrency=1 \"hala-booking/tests/*.test.js\"",
+    "test:common": "node --test --test-concurrency=1 \"common/tests/*.test.js\"",
+    "smoke": "node common/scripts/smoke.mjs",
+    "seed": "node common/infra/scripts/seed.js",
+    "migrate:cairo": "node habiba-drive/infra/migrate-cairo.js",
+    "build:web": "node common/infra/scripts/build-web.js",
+    "zip": "node common/infra/scripts/zip-lambda.js",
+    "zip:all": "node common/infra/scripts/zip-lambda.js",
+    "workers:bundle": "node common/infra/scripts/bundle-workers.js",
+    "deploy:floci": "bash common/infra/deploy-all.sh",
+    "deploy:cloudflare": "node common/infra/scripts/configure-cloudflare.js",
+    "evidence:capture": "node common/infra/scripts/capture-evidence.js",
+    "browser:check": "node common/infra/scripts/browser-render-regression.mjs",
+    "floci:up": "bash common/infra/setup-all.sh",
+    "floci:app": "bash common/infra/run-floci.sh",
+    "lab7": "bash common/infra/setup-lab7.sh",
+    "lab7:check": "bash common/infra/check-lab7.sh",
+    "lab8:check": "bash common/infra/check-lab8.sh",
+    "lab:scale": "bash common/infra/scale-test.sh",
+    "lab:reset": "bash common/infra/reset-data.sh"
+  },
+  "devDependencies": {
+    "archiver": "^7.0.1",
+    "esbuild": "^0.25.0",
+    "supertest": "^7.1.0",
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
