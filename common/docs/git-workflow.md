@@ -1,0 +1,82 @@
+# Git workflow and ownership evidence
+
+## Current local state (25 Nov 2026)
+
+The workspace now contains a real local Git repository:
+
+* `main` has the initial import plus documentation, evidence and runtime-hardening commits made
+  with the machine's configured identity, **Tasneem Hazem**. These are
+  *import/documentation/hardening* commits, not a claim that Tasneem wrote all three services.
+* Three branches exist and are kept in sync with `main`: `feature/s1-drive`, `feature/s2-donor`,
+  `feature/s3-booking`.
+* The remote **https://github.com/TasneemHazem10/blood_donation-cloud-.git** is configured as
+  `origin`; `main` and all three feature branches have been pushed.
+* The `v1.0` tag and `bdo-organizer-v1.0.zip` were created from the verified public-deployment
+  commit. They must be recreated if the final demonstrated commit changes.
+* There are still **no pull requests, reviews or real per-student commits**. `.github/CODEOWNERS`
+  names all three students: `@habibaeldahshoury`, `@TasneemHazem10` and `@Korkor04`.
+
+## Required next steps (must be done by the students)
+
+1. The repository already exists at `https://github.com/TasneemHazem10/blood_donation-cloud-.git`, is public, and is configured as `origin`. Re-push after any future change with:
+
+   ```bash
+   git push origin main
+   ```
+
+2. Replace the `@REPLACE_WITH_*_GITHUB` entries in `.github/CODEOWNERS` with real handles,
+   commit that change, and enable branch protection on `main`.
+
+3. Each student makes a **real change** to their own service on their own branch, with their own
+   Git identity. Example commands (replace the bracketed values; Habiba's and Hala's real
+   email addresses were not available in this workspace):
+
+   ```bash
+   # Habiba - Drive Management
+   git checkout feature/s1-drive
+   git config user.name  "<HABIBA_FULL_NAME>"
+   git config user.email "<HABIBA_REAL_EMAIL>"
+   # edit a file under habiba-drive/service/ or its documentation, then:
+   git add habiba-drive/service/
+   git commit -m "Drive service: implement and verify drive/slot/report rules"
+   git push -u origin feature/s1-drive
+
+   # Tasneem - Donor and Eligibility (identity already configured on this machine)
+   git checkout feature/s2-donor
+   # edit a file under tasneem-donor/service/, then:
+   git add tasneem-donor/service/
+   git commit -m "Donor service: implement and verify auth and eligibility rules"
+   git push -u origin feature/s2-donor
+
+   # Hala - Booking and Reminder
+   git checkout feature/s3-booking
+   git config user.name  "<HALA_FULL_NAME>"
+   git config user.email "<HALA_REAL_EMAIL>"
+   # edit a file under hala-booking/service/, then:
+   git add hala-booking/service/
+   git commit -m "Booking service: implement and verify booking/reminder flow"
+   git push -u origin feature/s3-booking
+   ```
+
+   Do not use `--author` to invent someone else's identity; commit from the student's own
+   configured Git account so the GitHub contribution graph and commit signature agree.
+
+4. Open three pull requests into `main`, have another student review/approve each one, and merge.
+   Copy the three PR links and commit hashes into `*/docs/statement.md` and `common/docs/report.md`.
+
+5. Freeze and submit the demonstrated version:
+
+   ```bash
+   git checkout main
+   git pull
+   git tag v1.0
+   git archive --format=zip --output=bdo-organizer-v1.0.zip v1.0
+   ```
+
+   The ZIP must be built from the same tag that produced the public URL and the demo video.
+
+## What still needs a human decision
+
+* Habiba's and Hala's real Git names/emails and GitHub handles.
+* No repository-access decision is pending: the repository is public.
+* Which student pushes the protected `main` branch and creates the tag.
